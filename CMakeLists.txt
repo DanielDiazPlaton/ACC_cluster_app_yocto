@@ -15,6 +15,7 @@ add_executable(ACC_cluster_app)
 target_sources(ACC_cluster_app PRIVATE
                 src/main.c
                 comm/can_bus.c
+                comm/spi_bus.c
                 app/app.c
                 middleware/middleware.c
 
