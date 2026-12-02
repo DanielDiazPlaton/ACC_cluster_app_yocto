@@ -24,7 +24,7 @@ int spi_bus_init(const char *dev_path, uint32_t speed_hz)
         return -1;
     }
 
-    uint8_t mode = SPI_MODE_0;   /* CPOL=0, CPHA=0, MSB first por defecto */
+    uint8_t mode = SPI_MODE_1;   /* CPOL=0, CPHA=0, MSB first por defecto */
     uint8_t bits = 8U;
     uint8_t lsb_first = 0U;
 

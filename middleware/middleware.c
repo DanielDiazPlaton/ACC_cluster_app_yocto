@@ -13,7 +13,7 @@
 #include <sys/un.h>
 
 #define SPI_DEV_PATH        "/dev/spidev0.0"
-#define SPI_CLOCK_HZ        1000000U   /* Cambia a 500000U si usas cables largos */
+#define SPI_CLOCK_HZ        500000U   /* Cambia a 500000U si usas cables largos */
 #define SPI_POLL_PERIOD_US  50000U     /* 50 ms (20 Hz) */
 
 static int ipc_bsw_init(void)
@@ -101,9 +101,9 @@ void *Ostask_comm(void *arg)
                              (const struct sockaddr *)&gui_addr, sizeof(gui_addr));
             }
         } else if (ret == -2) {
-            /* Útil en depuración por journalctl -u monitor -f */
-            fprintf(stderr, "[SPI] Paquete inválido (hdr: 0x%02X 0x%02X)\n",
-                    rx_pkt.header[0], rx_pkt.header[1]);
+            const uint8_t *raw = (const uint8_t *)&rx_pkt;
+            fprintf(stderr, "[SPI] Paquete inválido: %02X %02X %02X %02X %02X %02X (cs=%02X)\n",
+                raw[0], raw[1], raw[2], raw[3], raw[4], raw[5], rx_pkt.checksum_xor);
         }
 
         /* 4. Periodo de sondeo de 50 ms */
